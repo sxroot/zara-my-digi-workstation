@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* Dark mode follows the data-theme attribute set by the demo controller. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------- fonts */
+/* Geist Sans + Geist Mono (SIL OFL, © Vercel) — self-hosted, no CDN. */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  /* Neutral ramp — enterprise cool gray (Untitled-UI-style scale) */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;
+  --surface-3: #e4e7ec;
+  --border: #e4e7ec;
+  --border-strong: #d0d5dd;
+  --text: #101828;
+  --text-2: #344054;
+  --muted: #667085;
+
+  /* Brand + status pairs (soft background / foreground stay legible together) */
+  --accent: #0d8a67;
+  --accent-hover: #0b7556;
+  --on-accent: #ffffff;
+  --accent-2: #1570ef;
+  --accent-soft: #e6f4ef;
+  --accent-fg: #08744f;
+  --warn: #dc6803;
+  --warn-soft: #fef0c7;
+  --warn-fg: #b54708;
+  --danger: #d92d20;
+  --danger-soft: #fee4e2;
+  --danger-fg: #b42318;
+  --success: #079455;
+  --success-soft: #dcfae6;
+  --success-fg: #067647;
+  --info: #1570ef;
+  --info-soft: #d1e9ff;
+  --info-fg: #175cd3;
+  --purple: #7a5af8;
+  --purple-soft: #ebe9fe;
+  --purple-fg: #6938ef;
+
+  --focus: #0d8a67;
+  --ring: 0 0 0 3px rgb(13 138 103 / 0.16);
+
+  /* Layered elevation (cool gray shadows, barely-there at rest) */
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-md: 0 12px 28px -8px rgb(16 24 40 / 0.14), 0 4px 10px -4px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 24px 60px -16px rgb(16 24 40 / 0.22), 0 8px 18px -8px rgb(16 24 40 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f1a;
+  --surface: #101725;
+  --surface-2: #161d2c;
+  --surface-3: #1e2637;
+  --border: #232f43;
+  --border-strong: #35415a;
+  --text: #eef2f6;
+  --text-2: #b4c0d2;
+  --muted: #8092a8;
+  --accent: #3ecf8e;
+  --accent-hover: #5adaa0;
+  --on-accent: #04120c;
+  --accent-2: #84caff;
+  --accent-soft: #0c2b22;
+  --accent-fg: #5ee8b1;
+  --warn: #fdb022;
+  --warn-soft: #2b1d0e;
+  --warn-fg: #fdcf6e;
+  --danger: #f97066;
+  --danger-soft: #331b19;
+  --danger-fg: #ff9592;
+  --success: #32d583;
+  --success-soft: #0e2a1f;
+  --success-fg: #6ce9a6;
+  --info: #84caff;
+  --info-soft: #0d2137;
+  --info-fg: #a5d8ff;
+  --purple: #bdb4fe;
+  --purple-soft: #261d3d;
+  --purple-fg: #cdc8ff;
+  --focus: #3ecf8e;
+  --ring: 0 0 0 3px rgb(62 207 142 / 0.2);
+  --shadow-xs: 0 1px 2px rgb(2 6 16 / 0.45);
+  --shadow-sm: 0 1px 3px rgb(2 6 16 / 0.5), 0 1px 2px rgb(2 6 16 / 0.4);
+  --shadow-md: 0 12px 28px -8px rgb(2 6 16 / 0.55), 0 4px 10px -4px rgb(2 6 16 / 0.4);
+  --shadow-lg: 0 24px 60px -16px rgb(2 6 16 / 0.65), 0 8px 18px -8px rgb(2 6 16 / 0.45);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-fg: var(--warn-fg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-fg: var(--danger-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-fg: var(--success-fg);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-fg: var(--info-fg);
+  --color-purple: var(--purple);
+  --color-purple-soft: var(--purple-soft);
+  --color-purple-fg: var(--purple-fg);
+  --font-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* ------------------------------------------------------------------- base */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "cv11" 1;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Lucide icons: one consistent stroke weight across the whole product. */
+svg.lucide {
+  stroke-width: 1.75;
+}
+
+/* Icon tiles: the tinted containers behind icons, one shared treatment. */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgb(16 24 40 / 0.06);
+}
+
+[data-theme="dark"] .icon-tile {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Mono numerics for IDs, metrics, and correlation IDs */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------ motion primitives */
+
+@keyframes zmd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zmd-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zmd-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zmd-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.anim-fade-in {
+  animation: zmd-fade-in 0.16s ease-out both;
+}
+
+.anim-pop {
+  animation: zmd-pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-up {
+  animation: zmd-slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 32%,
+    color-mix(in srgb, var(--text) 8%, transparent) 50%,
+    transparent 68%
+  );
+  background-size: 200% 100%;
+  animation: zmd-shimmer 1.6s linear infinite;
+}
+
+/* Respect reduced-motion preferences; the UI uses few, subtle transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: keep the interface readable if someone exports a page. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
